@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rebel in Black | Crypto Tic-Tac-Toe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .game-container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .crypto-wallet {
+            background: linear-gradient(135deg, #1a001a, #2a0a2a);
+            border: 2px solid #39FF14;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .wallet-info {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .token-balance {
+            background: rgba(57, 255, 20, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #39FF14;
+        }
+        
+        .balance-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #39FF14;
+        }
+        
+        .connect-wallet {
+            background: linear-gradient(135deg, #FF7518, #8A2BE2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .game-header {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 3px solid #8A2BE2;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #1a001a, #000);
+            box-shadow: 0 0 20px #8A2BE2;
+        }
+        
+        .rebel-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .rebel-text {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FF7518;
+            text-shadow: 0 0 10px #FF7518;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+        
+        .in-black-text {
+            font-size: 1.5rem;
+            color: #39FF14;
+            text-shadow: 0 0 5px #39FF14;
+            letter-spacing: 6px;
+        }
+        
+        .game-title {
+            color: #8A2BE2;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+        
+        .bnb-payment {
+            background: rgba(255, 117, 24, 0.1);
+            border: 2px solid #FF7518;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .payment-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .payment-card {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid #39FF14;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .payment-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FF7518;
+            margin: 10px 0;
+        }
+        
+        .micro-payment {
+            font-size: 0.9rem;
+            color: #39FF14;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+        
+        .cell {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a001a, #0a0a0a);
+            border: 2px solid #39FF14;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cell.x {
+            color: #FF7518;
+            text-shadow: 0 0 10px #FF7518;
+        }
+        
+        .cell.o {
+            color: #8A2BE2;
+            text-shadow: 0 0 10px #8A2BE2;
+        }
+        
+        .rewards-section {
+            background: rgba(138, 43, 226, 0.1);
+            border: 2px solid #8A2BE2;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .reward-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .reward-card {
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid #39FF14;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .reward-amount {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #39FF14;
+            margin: 5px 0;
+        }
+        
+        .dev-wallet {
+            background: rgba(255, 117, 24, 0.1);
+            border: 1px solid #FF7518;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            word-break: break-all;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #FF7518, #8A2BE2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #39FF14;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: rgba(57, 255, 20, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #39FF14;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #FF7518;
+            margin-top: 5px;
+        }
+        
+        .transaction-log {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #8A2BE2;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        
+        .transaction-item {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .payment-info, .reward-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .rebel-text {
+                font-size: 2.2rem;
+            }
+            
+            .in-black-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Crypto Wallet Section -->
+        <div class="crypto-wallet">
+            <div class="wallet-info">
+                <div class="token-balance">
+                    <div>Your BNB Balance</div>
+                    <div class="balance-amount" id="bnbBalance">0.00 BNB</div>
+                </div>
+                <div class="token-balance">
+                    <div>Games Played</div>
+                    <div class="balance-amount" id="gamesPlayed">0</div>
+                </div>
+            </div>
+            <button class="connect-wallet" id="connectWallet">CONNECT WALLET</button>
+        </div>
+
+        <div class="game-header">
+            <div class="rebel-logo">
+                <div class="rebel-text">THE REBEL</div>
+                <div class="in-black-text">IN BLACK</div>
+            </div>
+            <div class="game-title">CRYPTO TIC-TAC-TOE | PLAY TO EARN</div>
+        </div>
+
+        <!-- BNB Payment Section -->
+        <div class="bnb-payment">
+            <h3>🎃 PLAY WITH MICRO-BNB PAYMENTS 🎃</h3>
+            <p>Pay tiny BNB amounts to play. When you win, a micro-fee goes to the developer!</p>
+            
+            <div class="payment-info">
+                <div class="payment-card">
+                    <div>Entry Cost</div>
+                    <div class="payment-amount">0.001 BNB</div>
+                    <div class="micro-payment">(~$0.30 USD)</div>
+                </div>
+                <div class="payment-card">
+                    <div>Developer Fee</div>
+                    <div class="payment-amount">0.0001 BNB</div>
+                    <div class="micro-payment">(~$0.03 USD per win)</div>
+                </div>
+            </div>
+            
+            <button id="playWithBNB">PLAY WITH 0.001 BNB</button>
+            
+            <div class="dev-wallet">
+                <strong>Developer Wallet:</strong> 0x3258afb237cb4f264f4e281bd9c292dafa746b97
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board" id="gameBoard">
+            <!-- Cells will be generated by JavaScript -->
+        </div>
+
+        <!-- Rewards Section -->
+        <div class="rewards-section">
+            <h3>💰 PLAYER REWARDS & INCENTIVES 💰</h3>
+            <div class="reward-grid">
+                <div class="reward-card">
+                    <div>🎯 Win Game</div>
+                    <div class="reward-amount">+0.0009 BNB</div>
+                    <div>Keep most of your entry back!</div>
+                </div>
+                <div class="reward-card">
+                    <div>⚡ Streak Bonus</div>
+                    <div class="reward-amount">+10% per win</div>
+                    <div>Win 3 in a row = 30% bonus!</div>
+                </div>
+                <div class="reward-card">
+                    <div>🏆 Daily Leader</div>
+                    <div class="reward-amount">+0.01 BNB</div>
+                    <div>Top player each day wins!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-card">
+                <div>Total Won</div>
+                <div class="stat-value" id="totalWon">0 BNB</div>
+            </div>
+            <div class="stat-card">
+                <div>Win Streak</div>
+                <div class="stat-value" id="winStreak">0</div>
+            </div>
+            <div class="stat-card">
+                <div>Developer Earnings</div>
+                <div class="stat-value" id="devEarnings">0 BNB</div>
+            </div>
+        </div>
+
+        <!-- Transaction Log -->
+        <div class="transaction-log" id="transactionLog">
+            <div class="transaction-item">Transaction log will appear here...</div>
+        </div>
+    </div>
+
+    <script>
+        // Game Configuration
+        const ENTRY_FEE = 0.001; // 0.001 BNB to play
+        const DEV_FEE = 0.0001; // 0.0001 BNB to developer on win
+        const DEV_WALLET = "0x3258afb237cb4f264f4e281bd9c292dafa746b97";
+        
+        // Game State
+        let playerBalance = 0.05; // Starting BNB balance
+        let gamesPlayed = 0;
+        let gamesWon = 0;
+        let totalWon = 0;
+        let winStreak = 0;
+        let devEarnings = 0;
+        let isGameActive = false;
+        let hasPaid = false;
+
+        // Game elements
+        const gameBoard = document.getElementById('gameBoard');
+        const bnbBalanceEl = document.getElementById('bnbBalance');
+        const gamesPlayedEl = document.getElementById('gamesPlayed');
+        const totalWonEl = document.getElementById('totalWon');
+        const winStreakEl = document.getElementById('winStreak');
+        const devEarningsEl = document.getElementById('devEarnings');
+        const connectWalletBtn = document.getElementById('connectWallet');
+        const playWithBNBBtn = document.getElementById('playWithBNB');
+        const transactionLog = document.getElementById('transactionLog');
+
+        // Game board state
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+
+        // Initialize display
+        function updateDisplay() {
+            bnbBalanceEl.textContent = playerBalance.toFixed(4) + ' BNB';
+            gamesPlayedEl.textContent = gamesPlayed;
+            totalWonEl.textContent = totalWon.toFixed(4) + ' BNB';
+            winStreakEl.textContent = winStreak;
+            devEarningsEl.textContent = devEarnings.toFixed(4) + ' BNB';
+        }
+
+        // Add transaction to log
+        function addTransaction(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const transactionItem = document.createElement('div');
+            transactionItem.className = 'transaction-item';
+            transactionItem.style.color = type === 'success' ? '#39FF14' : 
+                                         type === 'error' ? '#FF4444' : '#FFFFFF';
+            transactionItem.textContent = `[${timestamp}] ${message}`;
+            transactionLog.prepend(transactionItem);
+            
+            // Keep only last 10 transactions
+            if (transactionLog.children.length > 10) {
+                transactionLog.removeChild(transactionLog.lastChild);
+            }
+        }
+
+        // Connect Wallet Simulation
+        connectWalletBtn.addEventListener('click', function() {
+            // Simulate wallet connection
+            playerBalance = 0.05; // Give player some BNB to start
+            updateDisplay();
+            addTransaction('Wallet connected successfully!', 'success');
+            addTransaction(`Received 0.05 BNB welcome bonus!`, 'success');
+        });
+
+        // Pay to Play with BNB
+        playWithBNBBtn.addEventListener('click', function() {
+            if (playerBalance < ENTRY_FEE) {
+                addTransaction('Insufficient BNB balance! Need 0.001 BNB to play.', 'error');
+                return;
+            }
+
+            // Deduct entry fee
+            playerBalance -= ENTRY_FEE;
+            gamesPlayed++;
+            hasPaid = true;
+            isGameActive = true;
+            
+            addTransaction(`Paid ${ENTRY_FEE} BNB entry fee`, 'info');
+            addTransaction('Game started! Good luck!', 'success');
+            
+            initGame();
+            updateDisplay();
+        });
+
+        // Initialize Game
+        function initGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            
+            gameBoard.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('cell');
+                cell.setAttribute('data-index', i);
+                cell.addEventListener('click', () => handleCellClick(i));
+                gameBoard.appendChild(cell);
+            }
+        }
+
+        // Handle Cell Click
+        function handleCellClick(index) {
+            if (!isGameActive || !hasPaid || board[index] !== '' || currentPlayer !== 'X') {
+                return;
+            }
+            
+            board[index] = 'X';
+            updateBoard();
+            
+            if (checkWinner()) return;
+            if (checkDraw()) return;
+            
+            currentPlayer = 'O';
+            setTimeout(makeAIMove, 800);
+        }
+
+        // AI Move
+        function makeAIMove() {
+            if (!isGameActive) return;
+            
+            // Simple AI that tries to win or block
+            let move = findWinningMove('O') || findWinningMove('X') || findBestMove();
+            
+            if (move !== -1) {
+                board[move] = 'O';
+                updateBoard();
+                
+                if (checkWinner()) return;
+                if (checkDraw()) return;
+                
+                currentPlayer = 'X';
+            }
+        }
+
+        // Find winning move for player
+        function findWinningMove(player) {
+            const winningConditions = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+            
+            for (let condition of winningConditions) {
+                const [a, b, c] = condition;
+                if (board[a] === player && board[b] === player && board[c] === '') return c;
+                if (board[a] === player && board[c] === player && board[b] === '') return b;
+                if (board[b] === player && board[c] === player && board[a] === '') return a;
+            }
+            return null;
+        }
+
+        // Find best available move
+        function findBestMove() {
+            // Prefer center, then corners, then edges
+            const moves = [4, 0, 2, 6, 8, 1, 3, 5, 7];
+            for (let move of moves) {
+                if (board[move] === '') return move;
+            }
+            return -1;
+        }
+
+        // Update Board
+        function updateBoard() {
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach((cell, index) => {
+                if (board[index] === 'X') {
+                    cell.textContent = '🎃';
+                    cell.classList.add('x');
+                } else if (board[index] === 'O') {
+                    cell.textContent = '👻';
+                    cell.classList.add('o');
+                }
+            });
+        }
+
+        // Check Winner
+        function checkWinner() {
+            const winningConditions = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+            
+            for (let condition of winningConditions) {
+                const [a, b, c] = condition;
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    isGameActive = false;
+                    hasPaid = false;
+                    
+                    if (board[a] === 'X') {
+                        // Player wins
+                        gamesWon++;
+                        winStreak++;
+                        
+                        // Calculate winnings with streak bonus
+                        let baseWinnings = ENTRY_FEE - DEV_FEE; // 0.0009 BNB
+                        let streakBonus = baseWinnings * (winStreak * 0.1); // 10% per win streak
+                        let totalWinnings = baseWinnings + streakBonus;
+                        
+                        playerBalance += totalWinnings;
+                        totalWon += totalWinnings;
+                        devEarnings += DEV_FEE;
+                        
+                        addTransaction(`🎉 YOU WIN! +${totalWinnings.toFixed(4)} BNB (${winStreak} win streak!)`, 'success');
+                        addTransaction(`💰 Developer fee sent: ${DEV_FEE} BNB to ${DEV_WALLET}`, 'info');
+                        
+                    } else {
+                        // AI wins
+                        winStreak = 0;
+                        addTransaction('👻 AI wins! Better luck next time!', 'error');
+                    }
+                    
+                    updateDisplay();
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // Check Draw
+        function checkDraw() {
+            if (board.every(cell => cell !== '') && isGameActive) {
+                isGameActive = false;
+                hasPaid = false;
+                winStreak = 0;
+                
+                // Player gets small consolation for draw
+                const consolation = ENTRY_FEE * 0.1; // 10% back
+                playerBalance += consolation;
+                
+                addTransaction(`🤝 It's a draw! Consolation: +${consolation.toFixed(4)} BNB`, 'info');
+                
+                updateDisplay();
+                return true;
+            }
+            return false;
+        }
+
+        // Initialize
+        updateDisplay();
+        initGame();
+        addTransaction('Welcome to The Rebel in Black Crypto Tic-Tac-Toe!', 'success');
+        addTransaction('Connect your wallet and pay 0.001 BNB to play against AI', 'info');
+        addTransaction(`Developer wallet: ${DEV_WALLET}`, 'info');
+    </script>
+</body>
+</html>
